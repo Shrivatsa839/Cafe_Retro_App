@@ -1,0 +1,51 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Receipt - Cafe Retro</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="receipt-body">
+    <div class="receipt-card">
+        <div class="receipt-header">
+            <span class="eyebrow">Receipt</span>
+            <h1>Cafe Retro</h1>
+            <p>Thank you for visiting Cafe Retro.</p>
+        </div>
+
+        {% if order %}
+        <div class="receipt-meta">
+            <div><strong>Time</strong><span>{{ order.time }}</span></div>
+            <div><strong>Customer</strong><span>{{ order.user }}</span></div>
+        </div>
+
+        <div class="receipt-items">
+            {% for item in order["items"] %}
+            <div class="receipt-item">
+                <p>{{ item.name }}</p>
+                <span>₹{{ item.price }} x {{ item.qty }}</span>
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="receipt-total">
+            <span>Total</span>
+            <strong>₹{{ order.total }}</strong>
+        </div>
+
+        <div class="receipt-actions">
+            <button onclick="window.print()" class="primary-btn">Print Receipt</button>
+            <a href="/"><button class="secondary-btn">Back to Home</button></a>
+        </div>
+        {% else %}
+        <div class="receipt-empty">
+            <h3>No order found</h3>
+            <p>Please return to the menu and submit an order first.</p>
+            <a href="/"><button class="primary-btn">Back to Home</button></a>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>

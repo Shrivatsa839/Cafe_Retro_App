@@ -1,0 +1,29 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - Cafe Retro</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="checkout-body">
+    <div class="checkout-card">
+        <div class="checkout-head">
+            <span class="eyebrow">Order Confirmation</span>
+            <h1>Your Order Is Being Prepared</h1>
+            <p>We are finalizing your premium selection. The receipt will be ready shortly.</p>
+        </div>
+
+        <div class="checkout-status">
+            <div class="loader"></div>
+            <p>Preparing your elegant order details for billing and receipt.</p>
+        </div>
+
+        <div class="checkout-actions">
+            <a href="/receipt"><button class="primary-btn">View Receipt</button></a>
+            <a href="/"><button class="secondary-btn">Back to Home</button></a>
+        </div>
+    </div>
+</body>
+</html>

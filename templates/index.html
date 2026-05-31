@@ -1,0 +1,123 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cafe Retro</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="video-bg">
+    <video id="page-video" autoplay muted loop playsinline preload="auto">
+        <source src="{{ url_for('static', filename='cafe.mp4') }}" type="video/mp4">
+        Your browser does not support the video tag.
+    </video>
+</div>
+
+<div class="overlay"></div>
+
+<nav>
+    <div class="logo">☕ Cafe Retro</div>
+
+    <ul class="nav-links">
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="/logout">Logout</a></li>
+    </ul>
+
+    <button class="cart-icon" onclick="toggleCart()">
+        🛒 Cart (<span id="cart-count">0</span>)
+    </button>
+</nav>
+
+<section class="hero">
+    <div class="hero-content">
+        {% if user %}
+        <p class="hero-label">Welcome back, <span>{{ user }}</span></p>
+        {% endif %}
+
+        <p class="eyebrow">Luxury Coffee & Artisan Cuisine</p>
+        <h1>Experience the Finest Coffee House</h1>
+
+        <p class="hero-copy">
+            Crafted with premium beans, elegant desserts, and a refined atmosphere that makes every moment unforgettable.
+        </p>
+
+        <div class="hero-actions">
+            <a href="#menu"><button class="primary-btn">Explore Menu</button></a>
+            <button class="secondary-btn" onclick="toggleCart()">View Cart</button>
+        </div>
+    </div>
+</section>
+
+<section id="menu" class="menu-section">
+    <div class="section-header">
+        <p class="eyebrow">Signature Selection</p>
+        <h2>Our Menu</h2>
+    </div>
+
+    <div class="menu-container">
+        {% for item in menu %}
+        <div class="card">
+            <div class="card-image">
+                <img src="{{ item.image }}" alt="{{ item.name }}" class="food-image" loading="lazy">
+            </div>
+
+            <div class="card-content">
+                <h3>{{ item.name }}</h3>
+                <p>{{ item.description }}</p>
+                <div class="card-footer">
+                    <span class="price">₹{{ item.price }}</span>
+                    <button class="add-btn" onclick="addToCart('{{ item.name }}', {{ item.price }})">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<section id="about" class="about">
+    <div class="section-header">
+        <p class="eyebrow">About Cafe Retro</p>
+        <h2>Elevated Coffee Culture</h2>
+    </div>
+
+    <p>
+        Cafe Retro is a luxury destination for handcrafted coffee, elegant food, and warm hospitality. Enjoy artfully brewed drinks, chef-crafted bites, and a beautifully curated atmosphere.
+    </p>
+</section>
+
+<footer>
+    <p>© 2026 Cafe Retro | Crafted with Flask & Python</p>
+</footer>
+
+<div id="cart-sidebar" class="cart-sidebar">
+    <div class="cart-header">
+        <div>
+            <p>Your Cart</p>
+            <span class="cart-subtitle">Selected items ready to savor</span>
+        </div>
+        <span onclick="toggleCart()" class="close-cart">✖</span>
+    </div>
+
+    <div id="cart-items" class="cart-items"></div>
+
+    <div class="cart-footer">
+        <div class="cart-summary">
+            <span>Total</span>
+            <strong>₹<span id="cart-total">0</span></strong>
+        </div>
+        <button class="clear-btn" onclick="clearCart()">Clear Cart</button>
+        <button class="checkout-btn" onclick="checkout()">Checkout</button>
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
